@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- TODO(seo) : ajuste le titre et la description, c'est ce qui s'affiche dans Google et sur LinkedIn -->
+  <title>Thomas Gomes | Systèmes électroniques embarqués</title>
+  <meta name="description" content="Portfolio de Thomas Gomes, élève ingénieur en systèmes électroniques embarqués à Mines Saint-Étienne, en alternance chez Seagnal.">
+
+  <!-- Aperçu quand le lien est partagé (LinkedIn, Discord…) -->
+  <meta property="og:title" content="Thomas Gomes | Systèmes électroniques embarqués">
+  <meta property="og:description" content="Parcours, projets et compétences en électronique et logiciel embarqué.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/photo-profil.jpg">
+  <meta name="theme-color" content="#06142b">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Précharge la police pour éviter un « saut » du texte au chargement -->
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Ajoute la classe "js" sur <html> tout de suite, avant l'affichage :
+       le CSS peut alors préparer les animations et replier le menu mobile sans clignotement. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- defer : le script s'exécute une fois le HTML entièrement lu -->
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <!-- Icônes réutilisables : définies une fois ici, affichées ailleurs avec <use href="#icon-…"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  </svg>
+
+  <!-- Lien d'évitement : visible seulement au clavier (Tab), pour sauter la navigation -->
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- ========================================================
+       BARRE DU HAUT (mobile et tablette uniquement)
+       Le bouton burger est ICI, hors de la sidebar : il reste
+       toujours visible (c'était le bug de l'ancien site).
+       ======================================================== -->
+  <header class="topbar">
+    <a class="topbar__name" href="#accueil">Thomas Gomes</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+  </header>
+
+  <!-- ========================================================
+       SIDEBAR
+       Desktop (≥ 1024 px) : fixe à gauche, toujours visible.
+       Mobile : tiroir qui glisse depuis la gauche quand on clique sur le burger.
+       ======================================================== -->
+  <aside class="sidebar" id="sidebar" aria-label="Profil et navigation">
+    <div class="sidebar__profile">
+      <!-- TODO(photo) : remplace assets/img/photo-profil.jpg si tu veux une autre photo (carrée) -->
+      <img class="sidebar__photo" src="assets/img/photo-profil.jpg" width="720" height="720" alt="">
+      <p class="sidebar__name">Thomas Gomes</p>
+      <p class="sidebar__role">Systèmes électroniques embarqués</p>
+
+      <ul class="socials">
+        <li>
+          <a href="https://github.com/thoxgms" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg aria-hidden="true"><use href="#icon-github"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/thomas-gomes-tgx/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg aria-hidden="true"><use href="#icon-linkedin"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--accent sidebar__cv" href="assets/cv/cv-thomas-gomes.pdf" download>Télécharger mon CV</a>
+  </aside>
+
+  <!-- Voile sombre derrière le tiroir mobile ; un clic dessus ferme le menu -->
+  <div class="backdrop" hidden></div>
+
+  <main id="contenu" class="main">
+
+    <!-- ========================================================
+         HERO
+         ======================================================== -->
+    <section class="hero" id="accueil" aria-labelledby="hero-titre">
+      <!-- Fond animé : des halos de couleur qui dérivent lentement (pur CSS) -->
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="blob blob--3"></span>
+      </div>
+
+      <div class="container hero__content">
+        <p class="hero__hello reveal">Bonjour, je suis</p>
+        <h1 class="hero__name reveal" id="hero-titre">Thomas Gomes</h1>
+
+        <!-- Effet « machine à écrire », refait en JS maison (plus besoin de la bibliothèque Typed.js).
+             TODO(hero) : modifie la liste dans data-words, mots séparés par des virgules.
+             Le texte entre les balises est celui affiché si le JS est désactivé. -->
+        <p class="hero__typed reveal">
+          Je conçois
+          <span class="typed" data-words="des systèmes embarqués, des cartes électroniques, du firmware STM32, des objets connectés">des systèmes embarqués</span>
+        </p>
+
+        <!-- TODO(hero) : ta phrase d'accroche -->
+        <p class="hero__lead reveal">
+          Élève ingénieur à Mines&nbsp;Saint&#8209;Étienne (ISTP), en alternance chez Seagnal
+          à Sophia&#8209;Antipolis.
+        </p>
+
+        <div class="hero__actions reveal">
+          <!-- TODO(cv) : remplace assets/cv/cv-thomas-gomes.pdf par ton vrai CV (même nom) -->
+          <a class="btn btn--accent" href="assets/cv/cv-thomas-gomes.pdf" download>Télécharger mon CV</a>
+          <a class="btn btn--outline" href="#contact">Me contacter</a>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#a-propos" aria-label="Descendre à la section À propos">
+        <span aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ========================================================
+         À PROPOS
+         ======================================================== -->
+    <section class="section" id="a-propos" aria-labelledby="a-propos-titre">
+      <div class="container">
+        <h2 class="section__title reveal" id="a-propos-titre">À propos</h2>
+
+        <div class="about">
+          <img class="about__photo reveal" src="assets/img/photo-profil.jpg" width="720" height="720"
+               alt="Portrait de Thomas Gomes" loading="lazy">
+          <div class="about__text reveal">
+            <!-- TODO(a-propos) : réécris ces paragraphes avec tes mots -->
+            <p class="about__lead">
+              Élève ingénieur en systèmes électroniques embarqués, je fais le lien entre la carte
+              électronique et le logiciel qui la fait vivre.
+            </p>
+            <p>
+              Je suis en cycle ingénieur à Mines Saint-Étienne en partenariat avec l'ISTP, et apprenti
+              chez Seagnal à Sophia-Antipolis.
+            </p>
+            <p>[Ce qui te motive, deux ou trois phrases.]</p>
+            <p>[Ce que tu cherches : poste, stage, projet, à partir de quand.]</p>
+
+            <!-- TODO(a-propos) : garde seulement ce qui est utile à un recruteur -->
+            <dl class="facts">
+              <div><dt>Basé à</dt><dd>Cannes, Côte d'Azur</dd></div>
+              <div><dt>Formation</dt><dd>Ingénieur systèmes électroniques embarqués</dd></div>
+              <div><dt>Entreprise</dt><dd>Seagnal SAS (alternance)</dd></div>
+              <div><dt>Langues</dt><dd>[Français, anglais (niveau)]</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         EXPÉRIENCE ET PARCOURS
+         Chaque entrée = un <li class="timeline__item">. Pour en ajouter une,
+         copie un <li> complet et modifie-le. Du plus récent au plus ancien.
+         ======================================================== -->
+    <section class="section section--alt" id="parcours" aria-labelledby="parcours-titre">
+      <div class="container">
+        <h2 class="section__title reveal" id="parcours-titre">Expérience et parcours</h2>
+
+        <div class="tracks">
+          <!-- ---------- Colonne Expérience ---------- -->
+          <div class="track">
+            <h3 class="track__title reveal">Expérience</h3>
+            <ol class="timeline">
+
+              <!-- Entrée mise en avant : classe timeline__item--current -->
+              <li class="timeline__item timeline__item--current reveal">
+                <img class="timeline__logo" src="assets/img/logos/seagnal.png" alt="" width="240" height="78" loading="lazy">
+                <div class="timeline__card">
+                  <span class="badge">Alternance en cours</span>
+                  <p class="timeline__date"><time datetime="2023-12">Déc. 2023</time> à aujourd'hui</p>
+                  <h4 class="timeline__role">Apprenti ingénieur</h4>
+                  <p class="timeline__org">
+                    <a href="https://seagnal.com" target="_blank" rel="noopener">Seagnal SAS</a>, Sophia-Antipolis
+                  </p>
+                  <!-- TODO(seagnal) : 2 à 4 missions concrètes, avec des verbes d'action et des résultats -->
+                  <ul class="timeline__details">
+                    <li>[Mission 1 : ex. développement firmware sur STM32…]</li>
+                    <li>[Mission 2 : ex. conception / test de carte…]</li>
+                    <li>[Mission 3 : ex. outil, banc de test, documentation…]</li>
+                  </ul>
+                  <!-- TODO(seagnal) : technos utilisées, une par <li> -->
+                  <ul class="chips" aria-label="Technologies">
+                    <li>C</li><li>[Techno]</li><li>[Techno]</li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="timeline__item reveal">
+                <img class="timeline__logo" src="assets/img/logos/sevenpark.png" alt="" width="240" height="98" loading="lazy">
+                <div class="timeline__card">
+                  <p class="timeline__date"><time datetime="2023-09">Sept.</time> à <time datetime="2023-10">oct. 2023</time></p>
+                  <!-- TODO(sevenpark) : vérifie l'intitulé (stage ? apprentissage ?) -->
+                  <h4 class="timeline__role">Électronicien (stage)</h4>
+                  <p class="timeline__org">
+                    <a href="https://sevenpark.fr/" target="_blank" rel="noopener">Sevenpark</a>, Saint-Laurent-du-Var
+                  </p>
+                  <ul class="timeline__details">
+                    <li>[Mission principale]</li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="timeline__item reveal">
+                <img class="timeline__logo" src="assets/img/logos/leclerc.png" alt="" width="240" height="194" loading="lazy">
+                <div class="timeline__card">
+                  <p class="timeline__date"><time datetime="2022">2022</time> à <time datetime="2023">2023</time></p>
+                  <h4 class="timeline__role">Employé commercial polyvalent</h4>
+                  <p class="timeline__org">E.Leclerc Rocheville, Le Cannet</p>
+                  <!-- TODO(leclerc) : une ligne suffit, ou supprime ce <li> -->
+                  <ul class="timeline__details">
+                    <li>[Ce que ce job t'a apporté : relation client, rigueur, travail en équipe…]</li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- ---------- Colonne Formation ---------- -->
+          <div class="track">
+            <h3 class="track__title reveal">Formation</h3>
+            <ol class="timeline">
+
+              <li class="timeline__item reveal">
+                <img class="timeline__logo" src="assets/img/logos/mines-saint-etienne.png" alt="" width="240" height="240" loading="lazy">
+                <div class="timeline__card">
+                  <p class="timeline__date"><time datetime="2025-09">Sept. 2025</time> à aujourd'hui</p>
+                  <h4 class="timeline__role">Cycle ingénieur, systèmes électroniques embarqués</h4>
+                  <p class="timeline__org">
+                    <a href="https://www.mines-stetienne.fr/formation/ingenieur-systemes-electroniques-embarques/" target="_blank" rel="noopener">Mines Saint-Étienne</a> avec l'ISTP, en apprentissage
+                  </p>
+                  <!-- TODO(mines) : matières ou projets marquants -->
+                  <ul class="timeline__details">
+                    <li>[Matières / projets marquants]</li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="timeline__item reveal">
+                <img class="timeline__logo" src="assets/img/logos/iut-nice-cote-azur.png" alt="" width="225" height="225" loading="lazy">
+                <div class="timeline__card">
+                  <p class="timeline__date"><time datetime="2022-09">Sept. 2022</time> à <time datetime="2025-08">2025</time></p>
+                  <h4 class="timeline__role">BUT Génie électrique et informatique industrielle</h4>
+                  <p class="timeline__org">
+                    <a href="https://iut.univ-cotedazur.fr/departements-et-formations/genie-electrique-et-informatique-industrielle" target="_blank" rel="noopener">IUT Nice Côte d'Azur</a>
+                  </p>
+                  <!-- TODO(but) : parcours suivi, alternance, projets -->
+                  <ul class="timeline__details">
+                    <li>[Parcours / spécialité, projets tutorés]</li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="timeline__item reveal">
+                <img class="timeline__logo" src="assets/img/logos/stanislas-cannes.png" alt="" width="200" height="200" loading="lazy">
+                <div class="timeline__card">
+                  <p class="timeline__date"><time datetime="2022-06">Juin 2022</time></p>
+                  <h4 class="timeline__role">Baccalauréat général, mention bien</h4>
+                  <p class="timeline__org">
+                    <a href="https://www.stanislas-cannes.com/" target="_blank" rel="noopener">Institut Stanislas</a>, Cannes
+                  </p>
+                  <ul class="timeline__details">
+                    <li>Spécialités mathématiques, physique-chimie, NSI</li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PROJETS
+         Chaque projet = un <article class="project">. Copie-colle pour en ajouter.
+         Le lien « En savoir plus » est optionnel : supprime le <a> s'il n'y a pas de page détail.
+         ======================================================== -->
+    <section class="section" id="projets" aria-labelledby="projets-titre">
+      <div class="container">
+        <h2 class="section__title reveal" id="projets-titre">Projets</h2>
+        <!-- TODO(projets) : une phrase d'intro, ou supprime ce <p> -->
+        <p class="section__intro reveal">[Une phrase sur le type de projets présentés : cours, perso, alternance.]</p>
+
+        <div class="projects">
+          <article class="project reveal">
+            <div class="project__media">
+              <!-- TODO(projet-1) : image 16:10 dans assets/img/projets/, nom en minuscules sans espaces -->
+              <img src="assets/img/projets/placeholder.svg" alt="" width="800" height="500" loading="lazy">
+            </div>
+            <div class="project__body">
+              <h3 class="project__title">[Nom du projet 1]</h3>
+              <ul class="chips" aria-label="Technologies">
+                <li>STM32</li><li>C</li><li>[Techno]</li>
+              </ul>
+              <p>[Deux phrases : le problème, ce que tu as fait, le résultat.]</p>
+              <a class="project__link" href="projets/modele-projet.html">En savoir plus<span class="visually-hidden"> sur [Nom du projet 1]</span></a>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project__media">
+              <img src="assets/img/projets/placeholder.svg" alt="" width="800" height="500" loading="lazy">
+            </div>
+            <div class="project__body">
+              <h3 class="project__title">[Nom du projet 2]</h3>
+              <ul class="chips" aria-label="Technologies">
+                <li>KiCad</li><li>[Techno]</li>
+              </ul>
+              <p>[Deux phrases : le problème, ce que tu as fait, le résultat.]</p>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project__media">
+              <img src="assets/img/projets/placeholder.svg" alt="" width="800" height="500" loading="lazy">
+            </div>
+            <div class="project__body">
+              <h3 class="project__title">[Nom du projet 3]</h3>
+              <ul class="chips" aria-label="Technologies">
+                <li>VHDL</li><li>[Techno]</li>
+              </ul>
+              <p>[Deux phrases : le problème, ce que tu as fait, le résultat.]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         COMPÉTENCES
+         Quatre groupes. Chaque compétence = un <li class="skill"> avec son icône
+         (dans assets/img/skills/). Sans icône : un <li> dans la liste .chips du groupe.
+         TODO(competences) : relis chaque liste, retire ce que tu ne saurais pas défendre en entretien
+         ======================================================== -->
+    <section class="section section--alt" id="competences" aria-labelledby="competences-titre">
+      <div class="container">
+        <h2 class="section__title reveal" id="competences-titre">Compétences</h2>
+
+        <div class="skills">
+          <div class="skills__group reveal">
+            <h3 class="skills__title">Systèmes embarqués</h3>
+            <ul class="skill-grid">
+              <li class="skill"><img src="assets/img/skills/stm32.png" alt="" width="96" height="96" loading="lazy">STM32</li>
+              <li class="skill"><img src="assets/img/skills/arm-mbed.png" alt="" width="96" height="96" loading="lazy">ARM Mbed</li>
+              <li class="skill"><img src="assets/img/skills/esp32.png" alt="" width="96" height="96" loading="lazy">ESP32</li>
+              <li class="skill"><img src="assets/img/skills/arduino.png" alt="" width="96" height="96" loading="lazy">Arduino</li>
+              <li class="skill"><img src="assets/img/skills/raspberry-pi.png" alt="" width="96" height="96" loading="lazy">Raspberry Pi</li>
+              <li class="skill"><img src="assets/img/skills/lorawan.png" alt="" width="96" height="96" loading="lazy">LoRaWAN</li>
+            </ul>
+            <ul class="chips"><li>IoT</li><li>[Temps réel / RTOS ?]</li></ul>
+          </div>
+
+          <div class="skills__group reveal">
+            <h3 class="skills__title">Électronique</h3>
+            <ul class="skill-grid">
+              <li class="skill"><img src="assets/img/skills/kicad.png" alt="" width="96" height="96" loading="lazy">KiCad</li>
+              <li class="skill"><img src="assets/img/skills/ltspice.png" alt="" width="96" height="96" loading="lazy">LTspice</li>
+              <li class="skill"><img src="assets/img/skills/vhdl.png" alt="" width="96" height="96" loading="lazy">VHDL</li>
+            </ul>
+            <ul class="chips"><li>Conception de cartes</li><li>[Mesure / instrumentation]</li></ul>
+          </div>
+
+          <div class="skills__group reveal">
+            <h3 class="skills__title">Langages</h3>
+            <ul class="skill-grid">
+              <li class="skill"><img src="assets/img/skills/c.png" alt="" width="96" height="96" loading="lazy">C</li>
+              <li class="skill"><img src="assets/img/skills/cpp.png" alt="" width="96" height="96" loading="lazy">C++</li>
+              <li class="skill"><img src="assets/img/skills/python.png" alt="" width="96" height="96" loading="lazy">Python</li>
+              <li class="skill"><img src="assets/img/skills/assembleur.png" alt="" width="96" height="96" loading="lazy">Assembleur</li>
+              <li class="skill"><img src="assets/img/skills/matlab.png" alt="" width="96" height="96" loading="lazy">Octave / MATLAB</li>
+              <li class="skill"><img src="assets/img/skills/html.png" alt="" width="96" height="96" loading="lazy">HTML</li>
+              <li class="skill"><img src="assets/img/skills/css.png" alt="" width="96" height="96" loading="lazy">CSS</li>
+              <li class="skill"><img src="assets/img/skills/javascript.png" alt="" width="96" height="96" loading="lazy">JavaScript</li>
+            </ul>
+          </div>
+
+          <div class="skills__group reveal">
+            <h3 class="skills__title">Outils</h3>
+            <ul class="skill-grid">
+              <li class="skill"><img src="assets/img/skills/git.png" alt="" width="96" height="96" loading="lazy">Git</li>
+              <li class="skill"><img src="assets/img/skills/github.png" alt="" width="96" height="96" loading="lazy">GitHub</li>
+              <li class="skill"><img src="assets/img/skills/cmake.png" alt="" width="96" height="96" loading="lazy">CMake</li>
+              <li class="skill"><img src="assets/img/skills/docker.png" alt="" width="96" height="96" loading="lazy">Docker</li>
+              <li class="skill"><img src="assets/img/skills/bash.png" alt="" width="96" height="96" loading="lazy">Bash</li>
+              <li class="skill"><img src="assets/img/skills/ubuntu.png" alt="" width="96" height="96" loading="lazy">Ubuntu</li>
+              <li class="skill"><img src="assets/img/skills/wsl.png" alt="" width="96" height="96" loading="lazy">WSL</li>
+              <li class="skill"><img src="assets/img/skills/freecad.png" alt="" width="96" height="96" loading="lazy">FreeCAD</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CONTACT
+         Formulaire géré par Netlify Forms :
+         - data-netlify="true" : Netlify détecte le formulaire au déploiement ;
+         - name="contact" : nom du formulaire dans le tableau de bord Netlify ;
+         - netlify-honeypot : champ caché anti-spam (un robot le remplit, un humain non) ;
+         - action="/merci.html" : page affichée après l'envoi.
+         En local (sans Netlify), l'envoi ne fonctionne pas : c'est normal.
+         ======================================================== -->
+    <section class="section" id="contact" aria-labelledby="contact-titre">
+      <div class="container">
+        <h2 class="section__title reveal" id="contact-titre">Contact</h2>
+
+        <div class="contact">
+          <div class="contact__intro reveal">
+            <!-- TODO(contact) : précise ce que tu cherches (alternance, stage, CDI, collaboration) -->
+            <p class="contact__lead">Une question, une offre ou un projet ? Écrivez-moi, je réponds sous quelques jours.</p>
+            <ul class="contact__links">
+              <li>
+                <a href="https://github.com/thoxgms" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#icon-github"/></svg>
+                  <span><strong>GitHub</strong><span>thoxgms</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/thomas-gomes-tgx/" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#icon-linkedin"/></svg>
+                  <span><strong>LinkedIn</strong><span>thomas-gomes-tgx</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="form reveal" name="contact" method="POST" action="/merci.html"
+                data-netlify="true" netlify-honeypot="bot-field">
+            <!-- Requis par Netlify pour relier les envois à ce formulaire -->
+            <input type="hidden" name="form-name" value="contact">
+
+            <!-- Honeypot : caché aux humains, ne pas supprimer -->
+            <p class="visually-hidden" aria-hidden="true">
+              <label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            </p>
+
+            <div class="form__row">
+              <div class="form__field">
+                <label for="nom">Nom</label>
+                <input id="nom" name="nom" type="text" autocomplete="name" required>
+              </div>
+              <div class="form__field">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="form__field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" required></textarea>
+            </div>
+            <button class="btn btn--accent" type="submit">Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         FOOTER
+         ======================================================== -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <!-- L'année est mise à jour automatiquement par js/main.js -->
+        <p>© <span data-year>2026</span> Thomas Gomes</p>
+        <p><a href="#accueil">Retour en haut</a></p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
